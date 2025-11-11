@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sana Özel 💖</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Poppins",sans-serif;}
+body{
+  height:100vh;overflow:hidden;
+  background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+  display:flex;justify-content:center;align-items:center;
+  flex-direction:column;text-align:center;transition:all 1s ease;
+}
+.hidden{display:none;}
+
+h2{
+  color:#c2185b;
+  font-size:clamp(24px,5vw,38px);
+  margin-bottom:20px;
+}
+
+input{
+  padding:12px 20px;
+  border:none;
+  border-radius:10px;
+  font-size:18px;
+  outline:none;
+  box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+button{
+  margin-top:15px;
+  padding:10px 25px;
+  border:none;
+  border-radius:10px;
+  font-size:18px;
+  cursor:pointer;
+  background-color:#ff4081;
+  color:white;
+  transition:0.3s;
+}
+button:hover{transform:scale(1.05);background-color:#ff5c93;}
+
+#error{
+  margin-top:15px;
+  color:#fff;
+  background-color:#ff0044;
+  padding:8px 15px;
+  border-radius:8px;
+  display:none;
+  font-weight:bold;
+}
+
+/* Geçiş efekti */
+#transition{
+  position:fixed;
+  top:0;left:0;width:100%;height:100%;
+  background:#ff80ab;
+  display:none;justify-content:center;align-items:center;
+  animation:fadeInOut 2s ease forwards;
+  z-index:999;
+}
+@keyframes fadeInOut{
+  0%{opacity:0;}
+  50%{opacity:1;}
+  100%{opacity:0;}
+}
+
+/* Video kısmı */
+#video-section{
+  width:100%;height:100vh;
+  display:none;justify-content:center;align-items:center;
+  background:black;
+}
+video{
+  width:100%;
+  height:auto;
+  max-height:100vh;
+  object-fit:cover;
+}
+
+/* Siyah fade geçiş */
+#blackout{
+  display:none;
+  position:fixed;
+  top:0;left:0;width:100%;height:100%;
+  background:black;
+  opacity:0;
+  animation:fadeIn 2s ease forwards;
+  z-index:1000;
+}
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+/* Doğum günü ekranı */
+#final{
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  background:linear-gradient(135deg,#fbc2eb,#a6c1ee);
+  color:white;
+  text-shadow:0 0 15px rgba(0,0,0,0.4);
+  animation:fadeInText 2s ease forwards;
+}
+#final h1{font-size:clamp(28px,6vw,50px);}
+#final p{margin-top:15px;font-size:clamp(18px,4vw,24px);}
+@keyframes fadeInText{from{opacity:0;}to{opacity:1;}}
+
+/* Kalp animasyonu */
+.heart{
+  position:fixed;
+  color:#ff1493;
+  font-size:20px;
+  animation:floatUp 4s linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(1);opacity:1;}
+  100%{transform:translateY(-100vh) scale(0.5);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- Şifre ekranı -->
+<div id="login">
+  <h2>Şifreyi gir lütfen sevgilim 💌 (tanışma tarihimiz sadece sayıları yaz)</h2>
+  <input type="password" id="pass" placeholder="Şifre">
+  <button onclick="checkPass()">Giriş</button>
+  <div id="error">Hatalı girdin güzelim 😘</div>
+</div>
+
+<!-- Geçiş efekti -->
+<div id="transition"></div>
+
+<!-- Video kısmı -->
+<div id="video-section">
+  <video id="myVideo" src="VİDEO.mp4" playsinline></video>
+</div>
+
+<!-- Siyah fade -->
+<div id="blackout"></div>
+
+<!-- Doğum günü ekranı senin sözlerinle -->
+<div id="final">
+  <h1>🎂 İyi ki doğdun bir tanem 💖</h1>
+  <p>İyi ki varsın, iyi ki hayatıma girdin</p>
+  <p>Hayatıma renk kattığın için,</p>
+  <p>İçimdeki çocuğu güldürdüğün için çok teşekkür ederim sana</p>
+  <p>İyi ki o gün göz göze geldik</p>
+  <p>İlerde beraber nice doğum günü dilekleriyle🥰</p>
+  <p>...SENİ HER ŞEYDEN ÇOK SEVİYORUM...</p>
+  <p>seni canından çok seven ~Gıcığın...</p>
+</div>
+
+<script>
+const correct = "13052025"; // 🔐 Şifre
+const passInput = document.getElementById("pass");
+const login = document.getElementById("login");
+const transition = document.getElementById("transition");
+const videoSection = document.getElementById("video-section");
+const video = document.getElementById("myVideo");
+const blackout = document.getElementById("blackout");
+const final = document.getElementById("final");
+const error = document.getElementById("error");
+
+// 🎬 Şifre kontrolü
+function checkPass(){
+  if(passInput.value === correct){
+    error.style.display="none";
+    login.style.display="none";
+    transition.style.display="flex";
+    spawnHearts();
+
+    setTimeout(()=>{
+      transition.style.display="none";
+      videoSection.style.display="flex";
+      playVideoWithSound();
+    },2000);
+  } else {
+    error.style.display="block";
+  }
+}
+
+// 💞 Kalpler
+function spawnHearts(){
+  for(let i=0;i<30;i++){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+10)+"px";
+    heart.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+  }
+}
+
+// 🎧 Sesli oynatma garantisi
+function playVideoWithSound(){
+  video.muted=false;
+  video.play().catch(()=>{
+    alert("Videoyu başlatmak için ekrana dokun tatlım 💕");
+  });
+}
+
+// 🎥 Video bitince siyah fade → final
+video.addEventListener("ended",()=>{
+  videoSection.style.display="none";
+  blackout.style.display="block";
+  setTimeout(()=>{
+    blackout.style.display="none";
+    final.style.display="flex";
+    spawnHearts();
+  },2000);
+});
+</script>
+</body>
+</html>
